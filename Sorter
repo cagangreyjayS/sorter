@@ -1,0 +1,112 @@
+
+package sorter;
+
+
+
+ public class Sorter {
+
+    public static int comparisons;
+    public static int swaps;
+
+    public static void resetCounts() {
+        comparisons = 0;
+        swaps = 0;
+    }
+
+    public static void bubbleSort(int[] arr) {
+        resetCounts();
+        int n = arr.length;
+        boolean swapped;
+
+        for (int i = 0; i < n - 1; i++) {
+            swapped = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                comparisons++;
+                if (arr[j] > arr[j + 1]) {
+                    swaps++;
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) break; 
+        }
+    }
+
+    public static void insertionSort(int[] arr) {
+        resetCounts();
+        int n = arr.length;
+
+        for (int i = 1; i < n; i++) {
+            int key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0) {
+                comparisons++;
+                if (arr[j] > key) {
+                    swaps++;   
+                    arr[j + 1] = arr[j];
+                    j--;
+                } else break;
+            }
+            arr[j + 1] = key;
+        }
+    }
+
+    public static void selectionSort(int[] arr) {
+        resetCounts();
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < n; j++) {
+                comparisons++;
+                if (arr[j] < arr[minIndex]) minIndex = j;
+            }
+
+            if (minIndex != i) {
+                swaps++;
+                int temp = arr[i];
+                arr[i] = arr[minIndex];
+                arr[minIndex] = temp;
+            }
+        }
+    }
+}
+
+
+
+
+
+import java.util.Arrays;
+import sorter.Sorter;
+
+public class Main {
+
+    public static void test(int[] array, String label) {
+        System.out.println("\n== " + label + " ==");
+        System.out.println("Original: " + Arrays.toString(array));
+
+        int[] arr1 = array.clone();
+        Sorter.bubbleSort(arr1);
+        System.out.println("Bubble Sorted: " + Arrays.toString(arr1));
+        System.out.println("Comparisons: " + Sorter.comparisons + ", Swaps: " + Sorter.swaps);
+
+        int[] arr2 = array.clone();
+        Sorter.insertionSort(arr2);
+        System.out.println("Insertion Sorted: " + Arrays.toString(arr2));
+        System.out.println("Comparisons: " + Sorter.comparisons + ", Shifts: " + Sorter.swaps);
+
+        int[] arr3 = array.clone();
+        Sorter.selectionSort(arr3);
+        System.out.println("Selection Sorted: " + Arrays.toString(arr3));
+        System.out.println("Comparisons: " + Sorter.comparisons + ", Swaps: " + Sorter.swaps);
+    }
+
+    public static void main(String[] args) {
+        test(new int[]{64, 34, 25, 12, 22, 11, 90}, "RANDOM ARRAY");
+        test(new int[]{1, 2, 3, 5, 4, 6, 7}, "NEARLY SORTED ARRAY");
+        test(new int[]{9, 8, 7, 6, 5, 4, 3}, "REVERSED ARRAY");
+    }
+}
